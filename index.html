@@ -95,6 +95,9 @@ html.theming *{transition:background-color .45s ease,color .45s ease,border-colo
 .city-tab-add svg{width:16px;height:16px;transition:transform .45s var(--ease)}
 .city-tab-add[aria-expanded="true"] svg{transform:rotate(135deg)}
 #toggleHost{display:inline-flex;align-items:center;flex:none;padding:0 2px}
+.bar .gear{flex:none;width:36px;height:36px}
+.bar .gear svg{transition:transform .6s var(--ease)}
+.bar .gear:active svg{transform:rotate(60deg)}
 
 /* ---------- выбор города ---------- */
 .city-panel{overflow:hidden}
@@ -153,7 +156,8 @@ html.theming *{transition:background-color .45s ease,color .45s ease,border-colo
 .back-mini,.chips3 button{pointer-events:auto}
 .back-mini{position:absolute;right:0;bottom:0;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;transition:transform .18s var(--ease),background .2s}
 .back-mini:hover{background:rgba(255,255,255,.3)}
-.chips3{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.chips3{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px}
+.chips3 .chip3{padding:9px 8px 10px}
 .chip3{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:9px 10px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.2);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;text-align:left;box-shadow:0 4px 14px -8px rgba(0,30,80,.35);transition:transform .18s var(--ease),background .2s}
 .chip3:hover{background:rgba(255,255,255,.3)}
@@ -309,6 +313,45 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .city-dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--accent);animation:ping 2s ease-out infinite}
 @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
 .precip-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* ---------- настройки ---------- */
+.set-grp{margin:0 0 14px}
+.set-grp>p{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+.set-grp .seg{display:flex;width:100%}
+.set-grp .seg button{flex:1;padding:8px 6px;transition:color .3s,background .3s,box-shadow .3s,transform .18s var(--ease)}
+.set-grp .seg button[aria-checked="true"]{background:var(--sheet);box-shadow:0 2px 8px -2px rgba(0,0,0,.25),inset 0 0 0 1px var(--card-line)}
+.set-grp small{display:block;margin-top:5px;font-size:11.5px;color:var(--ink-faint);line-height:1.35}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1px solid var(--card-line);background:var(--fill);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;transition:transform .18s var(--ease),background .2s}
+.links a:hover{background:var(--fill-2)}
+.links a:active{transform:scale(.96)}
+.links a i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.links .tg i{background:#2aa3e0}
+.links .mx i{background:linear-gradient(135deg,#4f8cff,#9b5cff)}
+.src-list{margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:5px}
+.src-list a{color:var(--ink);text-decoration:none;font-weight:600}
+footer .links{justify-content:center;margin-top:8px}
+/* ---------- месяц ---------- */
+.month-sum{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+.month-strip{display:flex;align-items:flex-end;gap:2px;height:46px;margin:0 0 12px}
+.month-strip i{flex:1;min-width:0;border-radius:3px;background:linear-gradient(180deg,#ffb36b,#6fb6f2);opacity:.85}
+.month-strip i.ap{opacity:.4}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 12px}
+.cal .wd{font-size:10.5px;font-weight:600;color:var(--ink-faint);text-align:center;padding-bottom:2px}
+.cal .c{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 6px;border-radius:12px;background:var(--fill);font-size:11px;line-height:1.15;text-align:center;min-width:0}
+.cal .c.ap{background:transparent;border:1px dashed var(--card-line)}
+.cal .c.today{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.cal .c .n{font-size:10.5px;color:var(--ink-faint)}
+.cal .c svg{width:18px;height:18px}
+.cal .c b{font-size:12.5px;font-weight:700}
+.cal .c .lo{color:var(--ink-faint)}
+.cal .c .pr{font-size:9.5px;color:#4a9ff0;font-weight:600;min-height:11px}
+.cal .c.wkd .n{color:#e9503a}
+/* ---------- лёгкие анимации: для телефонов ---------- */
+.lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--sheet) 94%,transparent)}
+.lite .chip3{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.22)}
+.lite .sheet-bg,.lite .pop-bg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,10,18,.62)}
+.lite .sw-rays,.lite .sw-glow,.lite .sw-mglow,.lite .sunw .stars circle,.lite .sunw .meteor,.lite .hero-card .big,.lite .live::before{animation:none!important}
+.lite .hero-card .big{filter:none}
 .me-dot{width:16px;height:16px;border-radius:50%;background:#2f7bff;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.45)}
 .me-dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:rgba(47,123,255,.25);animation:ping 2.2s ease-out infinite}
 .map-zoom .iconbtn.busy svg{animation:spin 1s linear infinite}
@@ -595,6 +638,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   <header class="bar">
     <div class="city-tabs" id="cityTabs" role="tablist" aria-label="Города"><span id="tabList" class="contents"></span></div>
     <span id="toggleHost" title="Светлая или тёмная тема"></span>
+    <button class="iconbtn gear" id="setBtn" type="button" aria-label="Настройки" title="Настройки"></button>
   </header>
 
   <!-- панель выбора города: раскрывается кнопкой «+» -->
@@ -649,7 +693,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
         <div class="hero-left">
           <p class="where fx"><span id="cityPin"></span><span id="heroCity"></span> <span class="hero-now" id="heroNow"></span>
 </p>
-          <div class="temp-row"><div class="temp" aria-hidden="true"><span id="temp"></span><sup>°C</sup></div><p class="t-feels fx">ощущается<b id="feels"></b></p></div>
+          <div class="temp-row"><div class="temp" aria-hidden="true"><span id="temp"></span><sup id="tUnit">°C</sup></div><p class="t-feels fx">ощущается<b id="feels"></b></p></div>
           <p class="hero-desc fx"><b id="desc"></b></p>
           <p class="hero-feels fx"><span class="hl">Макс. <b id="hi"></b> · мин. <b id="lo"></b></span></p>
         </div>
@@ -659,7 +703,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
       <div class="chips3">
         <button class="chip3" id="cWindBtn" type="button" data-pop="wind"><span class="lb"><span id="icWind"></span>Ветер</span><b id="cWind"></b></button>
         <button class="chip3" id="cHumBtn" type="button" data-pop="hum"><span class="lb"><span id="icDrop"></span>Влажность</span><b id="cHum"></b></button>
-        <button class="chip3" id="cUvBtn" type="button" data-pop="uv"><span class="lb"><span id="icSun2"></span>УФ-индекс</span><b id="cUv"></b></button>
+        <button class="chip3" id="cUvBtn" type="button" data-pop="uv"><span class="lb"><span id="icSun2"></span>УФ</span><b id="cUv"></b></button>
+        <button class="chip3" id="cPrBtn" type="button" data-pop="press"><span class="lb"><span id="icPr"></span>Давление</span><b id="cPr"></b></button>
       </div>
     </section>
 
@@ -688,6 +733,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
       <ul class="days" id="days"></ul>
     </section>
 
+    <section class="glass panel tap" id="monthPanel" hidden role="button" tabindex="0" aria-label="Прогноз на месяц">
+      <h2><span id="icCal"></span>Месяц</h2>
+      <p class="month-sum" id="monthSum"></p>
+      <div class="month-strip" id="monthStrip" aria-hidden="true"></div>
+      <button class="btn" id="openMonth" type="button"><span id="icCal2"></span>Открыть прогноз на месяц</button>
+    </section>
+
     <section class="glass panel tap" id="rainPanel">
       <h2><span id="icUmb"></span>Осадки</h2>
       <p class="rain-sum" id="rainSum"></p>
@@ -705,7 +757,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 
   <footer>
     <span class="live" id="status"></span>
-    <span>Данные о погоде: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span>
+    <span>Источники: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (прогноз) · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> (карта) · <a href="https://www.rainviewer.com" target="_blank" rel="noopener noreferrer">RainViewer</a> (радар)</span>
+    <div class="links" id="footLinks"></div>
   </footer>
 </div>
 
@@ -763,7 +816,12 @@ const CONFIG = {
   refreshMinutes: 15,       // как часто обновлять открытую страницу
   cacheHours: 6,            // сколько годится сохранённый прогноз, если сеть пропала
   hoursShown: 24,
-  maxCities: 4              // максимум вкладок городов
+  maxCities: 4,             // максимум вкладок городов
+  /* ссылки на каналы: впишите адрес — и кнопка появится внизу страницы и в настройках */
+  links: {
+    telegram: "",           // например: "https://t.me/имя_канала"
+    max: ""                 // например: "https://max.ru/имя_канала"
+  }
 };
 const API = "https://api.open-meteo.com/v1/forecast";
 const GEO = "https://geocoding-api.open-meteo.com/v1/search";
@@ -801,6 +859,9 @@ const ICONS = {
   bot: '<path d="M12 3c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z"/><path d="M19 15c.3 1.5 1 2.2 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.3 2.2-1 2.5-2.5Z"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
   minus: '<path d="M5 12h14"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  gauge: '<path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 15.5 9"/><circle cx="12" cy="14" r="1.3"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   locate: '<path d="M20.5 3.5 3.5 10.6l7.1 2.8 2.8 7.1 7.1-17Z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   tmoon: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10Z"/>'
@@ -900,7 +961,24 @@ const persist = () => store.set("pogoda.v1", { city: state.city, cities: state.c
 /* ---------- форматирование ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-function deg(c){ const r = Math.round(c); return (r < 0 ? "−" : "") + Math.abs(r) + "°"; }
+/* ---------- настройки: единицы и анимации (хранятся на этом устройстве) ---------- */
+const SET_KEY = "pogoda.settings";
+const settings = Object.assign({ temp: "c", wind: "ms", press: "mm", motion: "auto" }, store.get(SET_KEY) || {});
+const saveSettings = () => store.set(SET_KEY, settings);
+const tC = c => settings.temp === "f" ? c * 9 / 5 + 32 : c;
+function degC(c){ const r = Math.round(c); return (r < 0 ? "−" : "") + Math.abs(r) + "°"; }
+const deg = c => degC(tC(c));
+const wUnit = () => settings.wind === "kmh" ? "км/ч" : "м/с";
+const wNum = v => settings.wind === "kmh" ? String(Math.round((v || 0) * 3.6)) : num1(v || 0);
+const windS = v => wNum(v) + " " + wUnit();
+const pUnit = () => settings.press === "hpa" ? "гПа" : "мм рт. ст.";
+const pShort = () => settings.press === "hpa" ? "гПа" : "мм";
+const pNum = hpa => String(Math.round(settings.press === "hpa" ? hpa : hpa * 0.750062));
+/* лёгкие анимации: на телефонах по умолчанию, чтобы ничего не подтормаживало */
+const COARSE = !!(window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches);
+const isLite = () => settings.motion === "lite" || (settings.motion === "auto" && COARSE);
+const applyMotion = () => document.documentElement.classList.toggle("lite", isLite());
+applyMotion();
 const num1 = v => (Math.round(v * 10) / 10).toString().replace(".", ",");
 const hhmm = iso => iso ? iso.slice(11, 16) : "";
 const mins = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
@@ -925,8 +1003,8 @@ function why(e){
 function forecastURL(c){
   const q = new URLSearchParams({
     latitude: c.lat, longitude: c.lon,
-    current: "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day",
-    hourly: "temperature_2m,apparent_temperature,precipitation_probability,precipitation,snowfall,weather_code,is_day,wind_speed_10m,relative_humidity_2m,uv_index",
+    current: "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day,surface_pressure",
+    hourly: "temperature_2m,apparent_temperature,precipitation_probability,precipitation,snowfall,weather_code,is_day,wind_speed_10m,relative_humidity_2m,uv_index,surface_pressure",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max",
     timezone: "auto", forecast_days: 7, wind_speed_unit: "ms"
   });
@@ -938,10 +1016,10 @@ function normalize(raw){
   if (i0 < 0) i0 = 0;
   const hr = i => ({ date: h.time[i].slice(0, 10), t: hhmm(h.time[i]), temp: h.temperature_2m[i], feels: h.apparent_temperature[i],
     code: h.weather_code[i], isDay: !!h.is_day[i], pop: h.precipitation_probability[i], precip: h.precipitation[i] || 0, snow: h.snowfall[i] || 0,
-    wind: h.wind_speed_10m[i], hum: h.relative_humidity_2m[i], uv: h.uv_index ? h.uv_index[i] : null });
+    wind: h.wind_speed_10m[i], hum: h.relative_humidity_2m[i], uv: h.uv_index ? h.uv_index[i] : null, press: h.surface_pressure ? h.surface_pressure[i] : null });
   const hours = [];
   for (let i = i0; i < Math.min(i0 + CONFIG.hoursShown, h.time.length); i++) hours.push(hr(i));
-  if (hours[0]) Object.assign(hours[0], { temp: c.temperature_2m, feels: c.apparent_temperature, code: c.weather_code, isDay: !!c.is_day, wind: c.wind_speed_10m, hum: c.relative_humidity_2m, dir: c.wind_direction_10m, gust: c.wind_gusts_10m });
+  if (hours[0]) Object.assign(hours[0], { temp: c.temperature_2m, feels: c.apparent_temperature, code: c.weather_code, isDay: !!c.is_day, wind: c.wind_speed_10m, hum: c.relative_humidity_2m, dir: c.wind_direction_10m, gust: c.wind_gusts_10m, press: c.surface_pressure ?? hours[0].press });
   return {
     time: hhmm(c.time), hours, offset: raw.utc_offset_seconds || 0,
     days: d.time.map((t, i) => ({ date: t, code: d.weather_code[i], max: d.temperature_2m_max[i], min: d.temperature_2m_min[i],
@@ -963,7 +1041,7 @@ function demoModel(city){
   const hours = T.map((t, i) => {
     const x = new Date(now.getTime() + i * 36e5), hh = x.getHours(), day = hh >= 10 && hh < 16;
     return { date: isoDay(x), t: String(hh).padStart(2, "0") + ":00", temp: t + sh, feels: t + sh - 5, code: C[i], isDay: day, pop: P[i],
-      precip: R[i], snow: t + sh < 1 ? R[i] * .7 : 0, wind: 3 + (i % 5) * 0.6, hum: 78 + (i % 4) * 3, uv: day ? 1 : 0, dir: 225, gust: 7 };
+      precip: R[i], snow: t + sh < 1 ? R[i] * .7 : 0, wind: 3 + (i % 5) * 0.6, hum: 78 + (i % 4) * 3, uv: day ? 1 : 0, dir: 225, gust: 7, press: 995 - i * .4 };
   });
   const D = [[73,-7,-13,80,3.1],[71,-8,-14,60,1.2],[3,-10,-16,20,0],[2,-12,-19,10,0],[0,-14,-22,5,0],[71,-9,-15,55,.8],[73,-6,-11,85,4.2]];
   const days = D.map((d, i) => { const x = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
@@ -1079,6 +1157,13 @@ function makeBlob(host, o = {}){
   }
   function draw(){
     svg.setAttribute("width", host.scrollWidth); svg.setAttribute("height", host.clientHeight);
+    if (document.documentElement.classList.contains("lite")){
+      /* лёгкий режим: простая плашка без фильтра — фильтр размытия на телефонах очень дорогой */
+      if (g.hasAttribute("filter")) g.removeAttribute("filter");
+      setR(ra, A.x, A.y, A.w, A.h); setR(rb, 0, 0, 0, 0); setR(rm, 0, 0, 0, 0);
+      dots.forEach(c => c.setAttribute("r", 0)); g.style.opacity = op * .55; return;
+    }
+    if (!g.hasAttribute("filter")) g.setAttribute("filter", `url(#${id}f)`);
     setR(ra, A.x, A.y, A.w, A.h); setR(rb, B.x, B.y, B.w, B.h);
     const ax = A.x + A.w / 2, ay = A.y + A.h / 2, bx = B.x + B.w / 2, by = B.y + B.h / 2, dx = ax - bx, dy = ay - by, dist = Math.hypot(dx, dy);
     const thin = Math.max(.35, 1 - dist / 600);
@@ -1165,7 +1250,7 @@ function setTemp(target){
   if (shownT === null || REDUCE || shownT === target){ shownT = target; el.textContent = fmtT(target); return; }
   const from = shownT, t0 = performance.now(), dur = Math.min(950, 380 + 25 * Math.abs(target - from));
   const tick = now => {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (target - from) * e);
+    const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (target - from) * e);
     if (v !== shownT){ shownT = v; el.textContent = fmtT(v); }
     if (k < 1) tRaf = requestAnimationFrame(tick);
   };
@@ -1180,7 +1265,7 @@ function countTo(el, target, fmt, dur = 700){
   if (st.v === null || REDUCE){ st.v = target; el.innerHTML = fmt(target); return; }
   const from = st.v, t0 = performance.now();
   const tick = now => {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
     st.v = from + (target - from) * e; el.innerHTML = fmt(k < 1 ? st.v : target);
     if (k < 1) st.raf = requestAnimationFrame(tick);
   };
@@ -1552,10 +1637,72 @@ function render(opts = {}){
   if (opts.enter) $("hours").scrollLeft = 0;
 
   renderDays(opts.enter);
+  renderMonth();
   renderRain();
   renderSun(opts.enter);
   renderHour({ instant: opts.enter, jump: opts.enter });
   if (opts.enter) playEnter();
+}
+
+/* ---------- прогноз на месяц ----------
+   1–16 дни: обычный прогноз Open-Meteo. 17–30: долгосрочная модель ECMWF (сезонный API Open-Meteo),
+   берём среднее по всем расчётам ансамбля — это тенденция, а не точный прогноз на день. */
+const SEASONAL = "https://seasonal-api.open-meteo.com/v1/seasonal";
+const month = { key: "", data: null, err: false, busy: false };
+function ensMean(daily, base){
+  const keys = Object.keys(daily).filter(k => k === base || k.startsWith(base + "_member"));
+  if (!keys.length) return null;
+  return daily.time.map((t, i) => { let sum = 0, n = 0; keys.forEach(k => { const v = daily[k][i]; if (v != null && !isNaN(v)){ sum += v; n++; } }); return n ? sum / n : null; });
+}
+async function fetchMonth(c){
+  const base = new URLSearchParams({ latitude: c.lat, longitude: c.lon, timezone: "auto" });
+  const q1 = new URLSearchParams(base); q1.set("daily", "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum"); q1.set("forecast_days", 16);
+  const r1 = await getJSON(API + "?" + q1, 12000), d1 = r1.daily;
+  const days = d1.time.map((t, i) => ({ date: t, code: d1.weather_code[i], max: d1.temperature_2m_max[i], min: d1.temperature_2m_min[i], sum: d1.precipitation_sum[i] || 0, ap: false }));
+  try {
+    const q2 = new URLSearchParams(base); q2.set("daily", "temperature_2m_max,temperature_2m_min,precipitation_sum"); q2.set("forecast_days", 35);
+    let r2;
+    try { r2 = await getJSON(SEASONAL + "?" + q2, 15000); }
+    catch (e) { q2.delete("forecast_days"); r2 = await getJSON(SEASONAL + "?" + q2, 15000); }
+    const d2 = r2.daily, mx = ensMean(d2, "temperature_2m_max"), mn = ensMean(d2, "temperature_2m_min"), pr = ensMean(d2, "precipitation_sum");
+    const lastDay = days[days.length - 1].date;
+    d2.time.forEach((t, i) => {
+      if (t <= lastDay || days.length >= 30 || !mx || mx[i] == null || mn[i] == null) return;
+      days.push({ date: t, code: null, max: mx[i], min: mn[i], sum: pr && pr[i] != null ? pr[i] : 0, ap: true });
+    });
+  } catch (e) { /* без долгосрочной части — покажем 16 дней */ }
+  return { days, at: Date.now() };
+}
+function monthSummary(M){
+  const D = M.days, warm = D.reduce((a, d) => d.max > a.max ? d : a, D[0]), cold = D.reduce((a, d) => d.min < a.min ? d : a, D[0]);
+  const dm = d => { const [, mm, dd] = d.date.split("-").map(Number); return dd + " " + MON[mm - 1]; };
+  const wet = D.filter(d => d.sum >= 1).length;
+  const half = Math.floor(D.length / 2), avg = a => a.reduce((s, d) => s + (d.max + d.min) / 2, 0) / Math.max(1, a.length);
+  const diff = avg(D.slice(half)) - avg(D.slice(0, half));
+  const trend = Math.abs(diff) < 1.5 ? "Без резких перемен" : diff > 0 ? "Ко второй половине теплеет" : "Ко второй половине холодает";
+  return `${trend}. Теплее всего около ${dm(warm)} (до ${deg(warm.max)}), холоднее всего около ${dm(cold)} (до ${deg(cold.min)}). Дней с осадками: примерно ${wet} из ${D.length}.`;
+}
+async function renderMonth(){
+  const c = state.city, panel = $("monthPanel");
+  if (!c || state.mode === "demo"){ panel.hidden = true; return; }
+  const key = keyOf(c);
+  if (month.key !== key || !month.data || Date.now() - month.data.at > CONFIG.cacheHours * 36e5){
+    if (month.busy === key) return;
+    month.busy = key; month.err = false;
+    if (month.key !== key) month.data = null;
+    month.key = key;
+    try { month.data = await fetchMonth(c); } catch (e) { month.err = true; }
+    month.busy = false;
+    if (!same(c, state.city)) return;
+  }
+  const M = month.data;
+  if (!M){ panel.hidden = true; return; }
+  const was = panel.hidden;
+  panel.hidden = false;
+  $("monthSum").textContent = monthSummary(M);
+  const lo = Math.min(...M.days.map(d => d.min)), hi = Math.max(...M.days.map(d => d.max)), sp = Math.max(1, hi - lo);
+  $("monthStrip").innerHTML = M.days.map(d => `<i class="${d.ap ? "ap" : ""}" style="height:${Math.max(8, ((d.max + d.min) / 2 - lo) / sp * 100)}%"></i>`).join("");
+  if (was && !REDUCE) anim(panel, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: EASE });
 }
 
 /* 7 дней — раскрывающиеся строки с жидкой подсветкой */
@@ -1583,7 +1730,7 @@ function renderDays(enter){
         <p class="day-sum">${esc(kind(d.code)[0])}. ${rain}${d.pop != null ? `, вероятность ${Math.round(d.pop)}%` : ""}.</p>
         ${d.h3 && d.h3.length ? `<div class="day-h3">${d.h3.map(h => `<div><span>${h.t}</span>${icon(iconFor(h.code, h.isDay))}<b>${deg(h.temp)}</b></div>`).join("")}</div>` : ""}
         <div class="day-facts">
-          ${d.windMax != null ? `<span>${icon("wind")}Ветер до <b>${num1(d.windMax)} м/с</b></span>` : ""}
+          ${d.windMax != null ? `<span>${icon("wind")}Ветер до <b>${windS(d.windMax)}</b></span>` : ""}
           ${d.uv != null ? `<span>${icon("sun")}УФ <b>${Math.round(d.uv)}</b></span>` : ""}
           ${d.sunrise && d.sunset ? `<span>${icon("sunrise")}<b>${d.sunrise} – ${d.sunset}</b></span>` : ""}
         </div>
@@ -1641,7 +1788,8 @@ function renderHour(o = {}){
   const whenTxt = state.hour === 0 ? "Сейчас" : (tomorrow ? "Завтра в " : "Сегодня в ") + sel.t;
   $("heroCity").textContent = state.city.name;
   $("heroNow").textContent = "· " + whenTxt;
-  setTemp(Math.round(sel.temp));
+  setTemp(Math.round(tC(sel.temp)));
+  $("tUnit").textContent = settings.temp === "f" ? "°F" : "°C";
   swap($("desc"), kind(sel.code)[0], false, o.instant);
   swap($("bigIcon"), icon(iconFor(sel.code, sel.isDay), 1.1).replace("<svg", '<svg class="big"'), true, o.instant);
   $("feels").textContent = deg(sel.feels);
@@ -1658,7 +1806,9 @@ function renderHour(o = {}){
 
   /* плашки внутри карточки — для выбранного часа, числа плавно подкручиваются */
   const wind = sel.wind ?? 0, hum = sel.hum ?? 0;
-  countTo($("cWind"), wind, v => num1(v) + " <small>м/с</small>");
+  countTo($("cWind"), settings.wind === "kmh" ? wind * 3.6 : wind, v => (settings.wind === "kmh" ? Math.round(v) : num1(v)) + " <small>" + wUnit() + "</small>");
+  if (sel.press != null) countTo($("cPr"), +pNum(sel.press), v => Math.round(v) + " <small>" + pShort() + "</small>");
+  else $("cPr").textContent = "—";
   countTo($("cHum"), hum, v => Math.round(v) + "%");
   if (sel.uv != null) countTo($("cUv"), sel.uv, v => Math.round(v) + " <small>" + uvText(Math.round(v)).toLowerCase() + "</small>");
   else $("cUv").textContent = "—";
@@ -2132,7 +2282,12 @@ function togglePlay(on = !playing){
 }
 /* окно с картой вырастает из кнопки и уходит обратно в неё */
 function sheetAnim(open){
-  const sh = $("sheet"), b = $("openMap").getBoundingClientRect(), s = sh.getBoundingClientRect();
+  const sh = $("sheet");
+  if (isLite()){
+    anim($("sheetBg"), [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }], { duration: 260, fill: "forwards" });
+    return anim(sh, open ? [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }] : [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(24px)" }], { duration: open ? 340 : 240, easing: EASE });
+  }
+  const b = $("openMap").getBoundingClientRect(), s = sh.getBoundingClientRect();
   const cl = v => Math.max(0, v);
   const small = `inset(${cl(b.top - s.top)}px ${cl(s.right - b.right)}px ${cl(s.bottom - b.bottom)}px ${cl(b.left - s.left)}px round 999px)`;
   const big = "inset(0px 0px 0px 0px round 28px)";
@@ -2350,7 +2505,8 @@ function popNow(){
       <p class="pop-lead">${esc(kind(h.code)[0])}. Днём до ${deg(day.max)}, ночью до ${deg(day.min)}.</p>
       <div class="pop-rows">
         ${row("Осадки", esc(rain.title))}
-        ${row("Ветер", `${num1(h.wind || 0)} м/с — ${windText(h.wind || 0).toLowerCase()}`)}
+        ${row("Ветер", `${windS(h.wind)} — ${windText(h.wind || 0).toLowerCase()}`)}
+        ${h.press != null ? row("Давление", pNum(h.press) + " " + pUnit()) : ""}
         ${row("Влажность", Math.round(h.hum || 0) + "%")}
         ${day.sunrise ? row("Солнце", `восход ${day.sunrise}, закат ${day.sunset}`) : ""}
       </div>
@@ -2368,12 +2524,12 @@ function popWind(){
     : "Опасный ветер: держитесь подальше от деревьев, столбов и рекламных щитов.";
   return {
     title: `${icon("wind")}Ветер ${whenWord()}`,
-    body: `<div class="pop-big">${num1(w)}<small> м/с</small></div>
+    body: `<div class="pop-big">${wNum(w)}<small> ${wUnit()}</small></div>
       <p class="pop-lead">${windText(w)} ветер${w < 1 ? " — почти не чувствуется" : ""}.${dir != null ? ` <span class="wdir">${icon("arrow", 2).replace("<svg", `<svg style="transform:rotate(${dir + 180}deg)"`)}</span>Дует ${dirWord(dir)}.` : ""}</p>
       <div class="scale"><div class="bar" style="background:linear-gradient(90deg,#7fd3a8,#b8e07a,#ffd36a,#ff9f45,#ef5a3c)"></div><span class="mk" style="left:${pos}%"></span></div>
-      <div class="scale-lbl"><span>штиль</span><span>умеренный</span><span>сильный</span><span>20+ м/с</span></div>
-      ${gust ? `<div class="pop-rows">${row("Порывы", "до " + num1(gust) + " м/с")}</div>` : ""}
-      <div class="mini-row">${every3().map(x => `<div>${x.t}<b>${num1(x.wind || 0)}</b></div>`).join("")}</div>
+      <div class="scale-lbl"><span>штиль</span><span>умеренный</span><span>сильный</span><span>${wNum(20)}+ ${wUnit()}</span></div>
+      ${gust ? `<div class="pop-rows">${row("Порывы", "до " + windS(gust))}</div>` : ""}
+      <div class="mini-row">${every3().map(x => `<div>${x.t}<b>${wNum(x.wind)}</b></div>`).join("")}</div>
       ${tip(t)}
       ${askBtn("Сильный ли сегодня ветер и как одеться?")}`
   };
@@ -2459,7 +2615,81 @@ function popDemo(){
     after(){ $("popRetry").addEventListener("click", () => { closePop(); load(); }); }
   };
 }
-const POPS = { now: popNow, wind: popWind, hum: popHum, uv: popUv, sun: popSun, demo: popDemo };
+function popPress(){
+  const h = selHour(), hs = state.model.hours.filter(x => x.press != null);
+  if (h.press == null || !hs.length) return { title: `${icon("gauge")}Давление`, body: `<p class="pop-lead">Нет данных о давлении — обновите страницу.</p>` };
+  const first = hs[0].press, last = hs[hs.length - 1].press, d = (last - first) * 0.750062;
+  const trend = Math.abs(d) < 2 ? "почти не изменится" : d > 0 ? `вырастет примерно на ${Math.round(Math.abs(d))} мм` : `упадёт примерно на ${Math.round(Math.abs(d))} мм`;
+  const t = Math.abs(d) >= 5 ? "Давление заметно меняется. Метеочувствительным людям может быть тяжелее: больше воды, меньше кофе, не забудьте лекарства, если врач их назначил."
+    : d <= -2 ? "Давление падает — часто это к ухудшению погоды: облакам и осадкам."
+    : d >= 2 ? "Давление растёт — обычно погода становится спокойнее и суше."
+    : "Давление ровное — резких перемен погоды не ждём.";
+  return {
+    title: `${icon("gauge")}Давление ${whenWord()}`,
+    body: `<div class="pop-big">${pNum(h.press)}<small> ${pUnit()}</small></div>
+      <p class="pop-lead">Атмосферное давление в этом месте, как его показывает барометр. За сутки оно ${trend}.</p>
+      <div class="mini-row">${hs.filter((x, i) => i % 3 === 0).slice(0, 6).map(x => `<div>${x.t}<b>${pNum(x.press)}</b></div>`).join("")}</div>
+      ${tip(t)}
+      ${askBtn("Как изменится давление и погода?")}`
+  };
+}
+/* ---------- окно настроек ---------- */
+const SET_GROUPS = [
+  ["temp", "Температура", [["c", "°C, Цельсий"], ["f", "°F, Фаренгейт"]]],
+  ["wind", "Скорость ветра", [["ms", "м/с"], ["kmh", "км/ч"]]],
+  ["press", "Давление", [["mm", "мм рт. ст."], ["hpa", "гПа"]]],
+  ["motion", "Анимации", [["auto", "Авто"], ["full", "Полные"], ["lite", "Лёгкие"]], "Лёгкие — без размытия стекла и жидких переливов, чтобы на телефоне ничего не подтормаживало. «Авто» включает их на телефонах и планшетах."]
+];
+function linkBtns(){
+  const L = CONFIG.links || {}, out = [];
+  if (L.telegram) out.push(`<a class="tg" href="${esc(L.telegram)}" target="_blank" rel="noopener noreferrer"><i>✈</i>Канал в Telegram</a>`);
+  if (L.max) out.push(`<a class="mx" href="${esc(L.max)}" target="_blank" rel="noopener noreferrer"><i>M</i>Канал в MAX</a>`);
+  return out.join("");
+}
+function popSettings(){
+  const lk = linkBtns();
+  return {
+    title: `${icon("gear")}Настройки`,
+    body: SET_GROUPS.map(([k, name, opts, note]) => `<div class="set-grp"><p>${name}</p>
+        <div class="seg" role="radiogroup" aria-label="${name}">${opts.map(([v, l]) => `<button type="button" role="radio" data-set="${k}" data-v="${v}" aria-checked="${settings[k] === v}">${l}</button>`).join("")}</div>
+        ${note ? `<small>${note}</small>` : ""}</div>`).join("") +
+      (lk ? `<div class="set-grp"><p>Наши каналы</p><div class="links">${lk}</div></div>` : "") +
+      `<div class="set-grp"><p>Откуда данные</p><ul class="src-list">
+        <li><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> — прогноз на часы, 16 дней и месяц</li>
+        <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> и <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> — карта</li>
+        <li><a href="https://www.rainviewer.com" target="_blank" rel="noopener noreferrer">RainViewer</a> — радар осадков</li>
+      </ul><small>Настройки сохраняются на этом устройстве.</small></div>`,
+    after(){
+      $("popBody").querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.set, v = b.dataset.v; if (settings[k] === v) return;
+        settings[k] = v; saveSettings();
+        b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b));
+        if (k === "motion") applyMotion();
+        else if (state.model && !$("viewWeather").hidden) render();
+      }));
+    }
+  };
+}
+/* ---------- месяц ---------- */
+function popMonth(){
+  const M = month.data;
+  if (!M) return { title: `${icon("cal")}Прогноз на месяц`, body: `<p class="pop-lead">${month.err ? "Не получилось загрузить прогноз на месяц. Попробуйте позже." : "Загружаю…"}</p>` };
+  const [y, mo, da] = M.days[0].date.split("-").map(Number), first = new Date(y, mo - 1, da), pad = (first.getDay() + 6) % 7;
+  const cells = M.days.map((d, i) => {
+    const [yy, mm, dd] = d.date.split("-").map(Number), wd = new Date(yy, mm - 1, dd).getDay();
+    const pr = d.sum >= 1 ? (d.max < .5 ? "❄ " : "💧 ") + num1(d.sum) : "";
+    return `<div class="c${d.ap ? " ap" : ""}${i === 0 ? " today" : ""}${wd === 0 || wd === 6 ? " wkd" : ""}" title="${dd} ${MON[mm - 1]}: ${deg(d.min)}…${deg(d.max)}${d.ap ? ", примерно" : ""}">
+      <span class="n">${dd === 1 || i === 0 ? dd + " " + MON[mm - 1] : dd}</span>${d.ap ? "" : icon(iconFor(d.code, true))}<b>${deg(d.max)}</b><span class="lo">${deg(d.min)}</span><span class="pr">${pr}</span></div>`;
+  });
+  return {
+    title: `${icon("cal")}Месяц · ${esc(state.city.name)}`,
+    body: `<p class="pop-lead">${esc(monthSummary(M))}</p>
+      <div class="cal">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(w => `<span class="wd">${w}</span>`).join("")}${"<span></span>".repeat(pad)}${cells.join("")}</div>
+      ${tip(M.days.some(d => d.ap) ? "Первые 16 дней — обычный прогноз. Дни с пунктирной рамкой — <b>примерная тенденция</b>: средняя по 51 расчёту долгосрочной модели. Она хорошо показывает, теплее или холоднее будет неделя, но не точную погоду в конкретный день." : "Долгосрочный прогноз сейчас не загрузился, поэтому показаны 16 дней.")}
+      ${askBtn("Какой будет погода в ближайший месяц?")}`
+  };
+}
+const POPS = { now: popNow, wind: popWind, hum: popHum, uv: popUv, sun: popSun, demo: popDemo, press: popPress, settings: popSettings, month: popMonth };
 
 /* окно вырастает из нажатого виджета и уходит обратно в него */
 let popFrom = null, popAnimation = null;
@@ -2515,6 +2745,10 @@ $("popCard").addEventListener("keydown", e => {
 $("heroHit").addEventListener("click", e => openPop("now", $("heroCard")));
 $("heroCard").addEventListener("click", e => { const b = e.target.closest("[data-pop]"); if (b){ e.stopPropagation(); openPop(b.dataset.pop, b); } });
 $("sunSection").addEventListener("click", () => openPop("sun", $("sunSection")));
+$("monthPanel").addEventListener("click", () => openPop("month", $("monthPanel")));
+$("monthPanel").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openPop("month", $("monthPanel")); } });
+$("setBtn").addEventListener("click", () => openPop("settings", $("setBtn")));
+$("footLinks").innerHTML = linkBtns();
 $("sunSection").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openPop("sun", $("sunSection")); } });
 $("rainPanel").addEventListener("click", e => { if (!e.target.closest("#openMap")) openMap(); });
 
@@ -2640,7 +2874,7 @@ function walkAnswer(q){
 }
 function windAnswer(){
   const h = state.model.hours[0], w = h.wind || 0, mx = Math.max(...state.model.hours.map(x => x.wind || 0));
-  return `Сейчас ${num1(w)} м/с — ${windText(w).toLowerCase()}${h.dir != null ? ", " + dirWord(h.dir) : ""}. ` + (mx >= 14 ? "Днём будет опасно сильный ветер — осторожнее у деревьев." : mx >= 8 ? `Усилится до ${num1(mx)} м/с — нужна куртка с капюшоном.` : "Ветер не помешает.");
+  return `Сейчас ${windS(w)} — ${windText(w).toLowerCase()}${h.dir != null ? ", " + dirWord(h.dir) : ""}. ` + (mx >= 14 ? "Днём будет опасно сильный ветер — осторожнее у деревьев." : mx >= 8 ? `Усилится до ${windS(mx)} — нужна куртка с капюшоном.` : "Ветер не помешает.");
 }
 function uvAnswer(){
   const hs = state.model.hours.filter(x => x.uv != null), peak = hs.reduce((a, x) => (!a || x.uv > a.uv ? x : a), null);
@@ -2696,12 +2930,15 @@ function weatherContext(){
   const L = [];
   L.push(`Город: ${c.name}${c.region ? ", " + c.region : ""}${c.country ? ", " + c.country : ""}. Местное время: ${m.time}.`);
   L.push(state.mode === "demo" ? "ВНИМАНИЕ: это ДЕМО-данные, примерные, не настоящий прогноз." : state.mode === "stale" ? "Данные сохранены ранее и могут быть устаревшими." : "Данные реальные (Open-Meteo).");
-  L.push(`Сейчас: ${deg(h.temp)}, ощущается как ${deg(h.feels)}, ${kind(h.code)[0]}, ветер ${num1(h.wind || 0)} м/с${h.gust ? " (порывы до " + num1(h.gust) + ")" : ""}${h.dir != null ? ", дует " + dirWord(h.dir) : ""}, влажность ${Math.round(h.hum || 0)}%, УФ ${h.uv == null ? "нет данных" : Math.round(h.uv)}.`);
+  L.push(`Сейчас: ${degC(h.temp)}, ощущается как ${degC(h.feels)}, ${kind(h.code)[0]}, ветер ${num1(h.wind || 0)} м/с${h.gust ? " (порывы до " + num1(h.gust) + ")" : ""}${h.dir != null ? ", дует " + dirWord(h.dir) : ""}, влажность ${Math.round(h.hum || 0)}%, УФ ${h.uv == null ? "нет данных" : Math.round(h.uv)}.`);
   L.push("Ближайшие 24 часа по часам (время: температура / ощущается, погода, осадки мм, вероятность, ветер м/с):");
-  m.hours.forEach(x => L.push(`${x.date.slice(5)} ${x.t}: ${deg(x.temp)} / ${deg(x.feels)}, ${kind(x.code)[0]}, ${num1(x.precip || 0)} мм${(x.snow || 0) > 0 ? " (снег)" : ""}, ${Math.round(x.pop || 0)}%, ${num1(x.wind || 0)}`));
+  m.hours.forEach(x => L.push(`${x.date.slice(5)} ${x.t}: ${degC(x.temp)} / ${degC(x.feels)}, ${kind(x.code)[0]}, ${num1(x.precip || 0)} мм${(x.snow || 0) > 0 ? " (снег)" : ""}, ${Math.round(x.pop || 0)}%, ${num1(x.wind || 0)}`));
   L.push("Прогноз на 7 дней:");
-  m.days.forEach((d, i) => L.push(`${cap(dayName(d, i))} (${d.date}): от ${deg(d.min)} до ${deg(d.max)}, ${kind(d.code)[0]}, осадки ${num1(d.sum || 0)} мм (вероятность ${Math.round(d.pop || 0)}%), ветер до ${num1(d.windMax || 0)} м/с, УФ до ${d.uv == null ? "—" : Math.round(d.uv)}, восход ${d.sunrise || "—"}, закат ${d.sunset || "—"}` +
-    (d.h3 && d.h3.length ? "; по 3 часа: " + d.h3.map(x => `${x.t} ${deg(x.temp)}`).join(", ") : "")));
+  m.days.forEach((d, i) => L.push(`${cap(dayName(d, i))} (${d.date}): от ${degC(d.min)} до ${degC(d.max)}, ${kind(d.code)[0]}, осадки ${num1(d.sum || 0)} мм (вероятность ${Math.round(d.pop || 0)}%), ветер до ${num1(d.windMax || 0)} м/с, УФ до ${d.uv == null ? "—" : Math.round(d.uv)}, восход ${d.sunrise || "—"}, закат ${d.sunset || "—"}` +
+    (d.h3 && d.h3.length ? "; по 3 часа: " + d.h3.map(x => `${x.t} ${degC(x.temp)}`).join(", ") : "")));
+  L.push(`Единицы, которые выбрал человек на сайте: температура ${settings.temp === "f" ? "°F (данные выше в °C — переводи)" : "°C"}, ветер ${wUnit()}${settings.wind === "kmh" ? " (данные выше в м/с — переводи)" : ""}. Называй числа в этих единицах.`);
+  if (month.data && same(state.city, c)) L.push("Прогноз на месяц (макс/мин °C, осадки мм; с пометкой ≈ — примерная тенденция долгосрочной модели):\n" + month.data.days.map(d => `${d.date}${d.ap ? " ≈" : ""}: ${degC(d.max)}/${degC(d.min)}, ${num1(d.sum)} мм`).join("\n"));
+  if (h.press != null) L.push(`Давление сейчас: ${Math.round(h.press * 0.750062)} мм рт. ст. (${Math.round(h.press)} гПа).`);
   return L.join("\n");
 }
 
@@ -2826,7 +3063,7 @@ function setTheme(t){
   };
   const el = toggle.el;
   if (REDUCE){ apply(); return; }
-  if (!document.startViewTransition){
+  if (!document.startViewTransition || isLite()){
     document.documentElement.classList.add("theming"); apply();
     setTimeout(() => document.documentElement.classList.remove("theming"), 500);
     return;
@@ -3114,6 +3351,8 @@ $("popClose").innerHTML = icon("x", 2);
 $("retryBtn").innerHTML = icon("refresh", 2.2);
 $("zIn").innerHTML = icon("plus", 2);
 $("zOut").innerHTML = icon("minus", 2);
+$("setBtn").innerHTML = icon("gear");
+[["icPr","gauge"],["icCal","cal"],["icCal2","cal"]].forEach(([id, ic]) => { $(id).innerHTML = icon(ic); });
 $("zMe").innerHTML = icon("locate", 2);
 $("icGeo").innerHTML = icon("locate", 2);
 [["cityPin","pin"],["icWind","wind"],["icDrop","drop"],["icSun2","sun"],["icSunrise","sunrise"],["icUmb","umbrella"],["icMap","map"],["icBot","bot"]].forEach(([id, ic]) => { $(id).innerHTML = icon(ic); });
