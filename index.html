@@ -156,8 +156,10 @@ html.theming *{transition:background-color .45s ease,color .45s ease,border-colo
 .back-mini,.chips3 button{pointer-events:auto}
 .back-mini{position:absolute;right:0;bottom:0;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;transition:transform .18s var(--ease),background .2s}
 .back-mini:hover{background:rgba(255,255,255,.3)}
-.chips3{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px}
-.chips3 .chip3{padding:9px 8px 10px}
+.chips3{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.chips3 .chip3{padding:9px 12px 10px}
+.chips3 .chip3 .lb{font-size:12px}
+.chips3 .chip3 b{font-size:16px}
 .chip3{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:9px 10px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.2);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;text-align:left;box-shadow:0 4px 14px -8px rgba(0,30,80,.35);transition:transform .18s var(--ease),background .2s}
 .chip3:hover{background:rgba(255,255,255,.3)}
@@ -335,17 +337,22 @@ footer .links{justify-content:center;margin-top:8px}
 .month-strip{display:flex;align-items:flex-end;gap:2px;height:46px;margin:0 0 12px}
 .month-strip i{flex:1;min-width:0;border-radius:3px;background:linear-gradient(180deg,#ffb36b,#6fb6f2);opacity:.85}
 .month-strip i.ap{opacity:.4}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 12px}
-.cal .wd{font-size:10.5px;font-weight:600;color:var(--ink-faint);text-align:center;padding-bottom:2px}
-.cal .c{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 6px;border-radius:12px;background:var(--fill);font-size:11px;line-height:1.15;text-align:center;min-width:0}
-.cal .c.ap{background:transparent;border:1px dashed var(--card-line)}
-.cal .c.today{box-shadow:inset 0 0 0 1.5px var(--accent)}
-.cal .c .n{font-size:10.5px;color:var(--ink-faint)}
-.cal .c svg{width:18px;height:18px}
-.cal .c b{font-size:12.5px;font-weight:700}
-.cal .c .lo{color:var(--ink-faint)}
-.cal .c .pr{font-size:9.5px;color:#4a9ff0;font-weight:600;min-height:11px}
-.cal .c.wkd .n{color:#e9503a}
+.mlist{list-style:none;margin:0 -6px 12px;padding:0}
+.mrow{display:grid;grid-template-columns:62px 22px 40px 34px minmax(24px,1fr) 34px;align-items:center;gap:6px;padding:8px 6px;border-radius:14px}
+.mrow+.mrow{border-top:1px solid var(--line)}
+.mrow.today{background:var(--fill)}
+.mrow .d{font-weight:600;font-size:13.5px;line-height:1.15}
+.mrow .d small{display:block;font-weight:400;font-size:11px;color:var(--ink-faint)}
+.mrow.wkd .d{color:#e9503a}
+.mrow svg{width:20px;height:20px}
+.mrow .pr{font-size:11.5px;font-weight:600;color:#4a9ff0;white-space:nowrap}
+.mrow .lo{text-align:right;color:var(--ink-soft);font-size:13px;white-space:nowrap}
+.mrow .hi{font-weight:600;font-size:13px;white-space:nowrap}
+.mrow.ap .d,.mrow.ap .hi{font-weight:500}
+.mrow.ap .range i{opacity:.55}
+.mrow .dash{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink-faint);opacity:.5;margin:auto}
+.mhead{margin:14px 6px 4px;padding-top:10px;border-top:1px dashed var(--card-line);font-size:12px;font-weight:600;color:var(--ink-soft)}
+.mhead small{display:block;font-weight:400;color:var(--ink-faint);margin-top:2px}
 /* ---------- лёгкие анимации: для телефонов ---------- */
 .lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--sheet) 94%,transparent)}
 .lite .chip3{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.22)}
@@ -2674,18 +2681,26 @@ function popSettings(){
 function popMonth(){
   const M = month.data;
   if (!M) return { title: `${icon("cal")}Прогноз на месяц`, body: `<p class="pop-lead">${month.err ? "Не получилось загрузить прогноз на месяц. Попробуйте позже." : "Загружаю…"}</p>` };
-  const [y, mo, da] = M.days[0].date.split("-").map(Number), first = new Date(y, mo - 1, da), pad = (first.getDay() + 6) % 7;
-  const cells = M.days.map((d, i) => {
+  const lo = Math.min(...M.days.map(d => d.min)), hi = Math.max(...M.days.map(d => d.max)), span = Math.max(hi - lo, 1);
+  let headDone = false;
+  const rows = M.days.map((d, i) => {
     const [yy, mm, dd] = d.date.split("-").map(Number), wd = new Date(yy, mm - 1, dd).getDay();
-    const pr = d.sum >= 1 ? (d.max < .5 ? "❄ " : "💧 ") + num1(d.sum) : "";
-    return `<div class="c${d.ap ? " ap" : ""}${i === 0 ? " today" : ""}${wd === 0 || wd === 6 ? " wkd" : ""}" title="${dd} ${MON[mm - 1]}: ${deg(d.min)}…${deg(d.max)}${d.ap ? ", примерно" : ""}">
-      <span class="n">${dd === 1 || i === 0 ? dd + " " + MON[mm - 1] : dd}</span>${d.ap ? "" : icon(iconFor(d.code, true))}<b>${deg(d.max)}</b><span class="lo">${deg(d.min)}</span><span class="pr">${pr}</span></div>`;
-  });
+    const L = (d.min - lo) / span * 100, W = Math.max((d.max - d.min) / span * 100, 2), bgPos = W >= 99.5 ? 0 : L / (100 - W) * 100;
+    const pr = d.sum >= 0.5 ? (d.max < .5 ? "❄ " : "💧 ") + num1(d.sum) : "";
+    const head = d.ap && !headDone ? (headDone = true, `<li class="mhead">Дальше — примерная тенденция<small>Показывает, теплее или холоднее будет, но не точную погоду в конкретный день</small></li>`) : "";
+    return head + `<li class="mrow${d.ap ? " ap" : ""}${i === 0 ? " today" : ""}${wd === 0 || wd === 6 ? " wkd" : ""}">
+      <span class="d">${i === 0 ? "Сегодня" : WD[wd]}<small>${dd} ${MON[mm - 1]}</small></span>
+      ${d.ap || d.code == null ? `<span class="dash" aria-hidden="true"></span>` : `<span title="${esc(kind(d.code)[0])}">${icon(iconFor(d.code, true))}</span>`}
+      <span class="pr" title="Осадки, мм">${pr}</span>
+      <span class="lo">${deg(d.min)}</span>
+      <span class="range"><i style="left:${L}%;width:${W}%;background-size:${100 / W * 100}% 100%;background-position:${bgPos}% 0"></i></span>
+      <span class="hi">${deg(d.max)}</span></li>`;
+  }).join("");
   return {
     title: `${icon("cal")}Месяц · ${esc(state.city.name)}`,
     body: `<p class="pop-lead">${esc(monthSummary(M))}</p>
-      <div class="cal">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(w => `<span class="wd">${w}</span>`).join("")}${"<span></span>".repeat(pad)}${cells.join("")}</div>
-      ${tip(M.days.some(d => d.ap) ? "Первые 16 дней — обычный прогноз. Дни с пунктирной рамкой — <b>примерная тенденция</b>: средняя по 51 расчёту долгосрочной модели. Она хорошо показывает, теплее или холоднее будет неделя, но не точную погоду в конкретный день." : "Долгосрочный прогноз сейчас не загрузился, поэтому показаны 16 дней.")}
+      <ul class="mlist">${rows}</ul>
+      ${tip(M.days.some(d => d.ap) ? "Первые 16 дней — обычный прогноз. Дальше — <b>примерная тенденция</b>: среднее по 51 расчёту долгосрочной модели. Осадки — в миллиметрах за день." : "Долгосрочный прогноз сейчас не загрузился, поэтому показаны 16 дней.")}
       ${askBtn("Какой будет погода в ближайший месяц?")}`
   };
 }
