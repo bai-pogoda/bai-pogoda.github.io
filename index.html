@@ -632,8 +632,17 @@ footer .links{justify-content:center;margin-top:8px}
 .sw-moon.waiting{opacity:.8}
 #popSun.sky-host{border-radius:20px;padding:12px 8px 4px;margin:0 0 12px}
 </style>
+<!-- Яндекс Метрика: статистика, карта кликов, карта скроллинга, Вебвизор -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ym(114911685, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+</script>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114911685" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <div class="wrap" id="wrap">
   <!-- маленькая плашка демо-режима — сверху -->
   <div class="demo-pill" id="notice" hidden role="status">
@@ -2665,7 +2674,7 @@ function popSettings(){
         <li><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> — прогноз на часы, 16 дней и месяц</li>
         <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> и <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> — карта</li>
         <li><a href="https://www.rainviewer.com" target="_blank" rel="noopener noreferrer">RainViewer</a> — радар осадков</li>
-      </ul><small>Настройки сохраняются на этом устройстве.</small></div>`,
+      </ul><small>Настройки сохраняются на этом устройстве. Сайт собирает обезличенную статистику посещений с помощью <a href="https://yandex.ru/legal/metrica_termsofuse/" target="_blank" rel="noopener noreferrer">Яндекс Метрики</a>, чтобы понять, что удобно, а что нет. Имён и личных данных мы не видим.</small></div>`,
     after(){
       $("popBody").querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => {
         const k = b.dataset.set, v = b.dataset.v; if (settings[k] === v) return;
@@ -2764,6 +2773,24 @@ $("monthPanel").addEventListener("click", () => openPop("month", $("monthPanel")
 $("monthPanel").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openPop("month", $("monthPanel")); } });
 $("setBtn").addEventListener("click", () => openPop("settings", $("setBtn")));
 $("footLinks").innerHTML = linkBtns();
+
+/* ---------- цели для Яндекс Метрики: какие кнопки нажимают ----------
+   В Метрике: Цели → Добавить цель → «JavaScript-событие», идентификатор — как ниже. */
+const YM_ID = 114911685;
+const goal = (name, params) => { try { if (window.ym) window.ym(YM_ID, "reachGoal", name, params); } catch (e) { /* статистика необязательна */ } };
+const GOALS = [
+  ["#openMap, #rainPanel", "map_open"], ['#layerSeg [data-l="r"]', "map_radar"], ['#layerSeg [data-l="c"]', "map_clouds"], ["#playBtn", "map_play"],
+  ["#zMe", "geo_map"], ["#geoCity", "geo_city"], ["#monthPanel", "month_open"], ["#setBtn", "settings_open"], ["[data-set]", "settings_change"],
+  ["#heroHit", "now_details"], ["[data-pop]", "chip_open"], ["#sunSection", "sun_open"], [".day-head", "day_open"], ["#hours .hr", "hour_select"],
+  ["#addCity", "city_panel"], ["#cityResults [data-i]", "city_add"], ["#quick [data-q], [data-ask]", "assistant_quick"], ["#toggleHost", "theme_toggle"], [".links a", "channel_click"]
+];
+document.addEventListener("click", e => {
+  for (const [sel, name] of GOALS){
+    const el = e.target.closest(sel);
+    if (el){ goal(name, el.dataset.set ? { [el.dataset.set]: el.dataset.v } : el.dataset.pop ? { what: el.dataset.pop } : undefined); break; }
+  }
+}, true);
+$("askForm").addEventListener("submit", () => goal("assistant_ask"));
 $("sunSection").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openPop("sun", $("sunSection")); } });
 $("rainPanel").addEventListener("click", e => { if (!e.target.closest("#openMap")) openMap(); });
 
